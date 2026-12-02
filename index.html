@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>前置詞（Prepositions）コアイメージ図鑑</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans JP"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#fefce8',
+              100: '#fef9c3',
+              200: '#fef08a',
+              300: '#fde047',
+              400: '#facc15',
+              500: '#eab308',
+              600: '#ca8a04',
+            },
+            ink: {
+              DEFAULT: '#111111',
+              pure: '#000000',
+              muted: '#404040',
+            },
+          },
+          boxShadow: {
+            'hard-sm': '2px 2px 0px #111111',
+            'hard': '4px 4px 0px #111111',
+            'hard-lg': '6px 6px 0px #111111',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-feature-settings: "palt";
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-white text-ink antialiased selection:bg-brand-400 selection:text-ink-pure">
+  <!-- トースト通知 -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ヘッダー -->
+  <header class="sticky top-0 z-30 border-b-2 border-ink bg-white/95 backdrop-blur-xs">
+    <div class="mx-auto max-w-6xl px-4 py-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 border-ink bg-brand-400 text-ink shadow-hard-sm">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="8" />
+                <circle cx="12" cy="12" r="2.5" fill="currentColor" />
+              </svg>
+            </span>
+            <h1 class="text-xl font-extrabold tracking-tight text-ink sm:text-2xl">
+              前置詞（Prepositions）コアイメージ図鑑
+            </h1>
+            <span class="rounded-full border border-ink bg-brand-200 px-2.5 py-0.5 text-xs font-bold text-ink">
+              空間・時間の感覚整理
+            </span>
+          </div>
+          <p class="mt-1 text-sm text-ink-muted">
+            in / on / at / by / for / to の空間と時間のコアイメージを図解で整理し、迷わず使い分けられるアプリです。
+          </p>
+        </div>
+
+        <!-- 学習進捗＆クイズ切替 -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="rounded-xl border-2 border-ink bg-brand-50 px-3.5 py-2 text-xs font-bold text-ink shadow-hard-sm">
+            習得済み: <span id="mastered-count" class="text-sm font-extrabold">0</span> / <span id="total-item-count">0</span>
+          </div>
+          <button
+            type="button"
+            id="mode-study-btn"
+            class="rounded-xl border-2 border-ink bg-brand-400 px-4 py-2 text-xs font-bold text-ink shadow-hard-sm transition hover:bg-brand-500 sm:text-sm"
+          >
+            図鑑・一覧モード
+          </button>
+          <button
+            type="button"
+            id="mode-quiz-btn"
+            class="rounded-xl border-2 border-ink bg-white px-4 py-2 text-xs font-bold text-ink shadow-hard-sm transition hover:bg-brand-50 sm:text-sm"
+          >
+            イメージ使い分けクイズ
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- メインコンテンツ -->
+  <main class="mx-auto max-w-6xl px-4 py-7 sm:px-6 lg:px-8 space-y-8">
+    <!-- 図鑑・一覧モード -->
+    <div id="study-view" class="space-y-8">
+      <!-- ステップ1: コアイメージ図鑑 -->
+      <section aria-labelledby="core-heading">
+        <div class="mb-4 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <span class="inline-block rounded-md border border-ink bg-brand-400 px-2 py-0.5 text-xs font-extrabold text-ink">
+              STEP 1 · CORE IMAGE
+            </span>
+            <h2 id="core-heading" class="mt-1.5 text-lg font-extrabold tracking-tight text-ink sm:text-xl">
+              基本前置詞のコアイメージ図鑑
+            </h2>
+          </div>
+          <p class="text-xs text-ink-muted">
+            カードをクリックすると、その前置詞の具体的な用法パターンに絞り込めます。
+          </p>
+        </div>
+
+        <div id="core-image-grid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <!-- JSで描画 -->
+        </div>
+      </section>
+
+      <!-- ステップ2: 用法パターン体系一覧 -->
+      <section aria-labelledby="item-list-heading">
+        <div class="mb-4 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+          <div>
+            <span class="inline-block rounded-md border border-ink bg-ink px-2 py-0.5 text-xs font-extrabold text-brand-300">
+              STEP 2 · USAGE PATTERNS
+            </span>
+            <h2 id="item-list-heading" class="mt-1.5 text-lg font-extrabold tracking-tight text-ink sm:text-xl">
+              前置詞の空間・時間・抽象イメージ用法リスト
+            </h2>
+          </div>
+
+          <!-- 検索＆フィルター -->
+          <div class="flex flex-col gap-2.5 sm:flex-row sm:items-center">
+            <div class="relative w-full sm:w-64">
+              <input
+                type="search"
+                id="search-input"
+                placeholder="前置詞・意味・例文で検索..."
+                aria-label="前置詞用法を検索"
+                class="w-full rounded-xl border-2 border-ink bg-white px-3.5 py-2 text-sm font-medium text-ink placeholder-neutral-400 shadow-hard-sm focus:bg-brand-50/40 focus:outline-none focus:ring-2 focus:ring-brand-400"
+              />
+            </div>
+            <label class="inline-flex cursor-pointer items-center gap-2 rounded-xl border-2 border-ink bg-white px-3 py-2 text-xs font-bold text-ink shadow-hard-sm hover:bg-brand-50">
+              <input type="checkbox" id="hide-mastered-checkbox" class="h-4 w-4 accent-amber-400" />
+              <span>習得済みを隠す</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 選択中のコアイメージバナー -->
+        <div id="active-filter-bar" class="mb-4 hidden flex-wrap items-center justify-between gap-2 rounded-xl border-2 border-ink bg-brand-100 px-4 py-2.5 text-sm">
+          <div class="font-bold text-ink">
+            絞り込み中: <span id="active-core-label" class="rounded border border-ink bg-brand-400 px-2 py-0.5 font-mono"></span>
+            <span id="active-core-summary" class="ml-1 text-xs font-semibold text-ink-muted"></span>
+          </div>
+          <button
+            type="button"
+            id="clear-core-btn"
+            class="rounded-lg border border-ink bg-white px-2.5 py-1 text-xs font-bold text-ink hover:bg-brand-50"
+          >
+            すべて表示に戻す
+          </button>
+        </div>
+
+        <!-- カードグリッド -->
+        <div id="items-grid" class="grid grid-cols-1 gap-5 md:grid-cols-2">
+          <!-- JSで描画 -->
+        </div>
+
+        <!-- 該当なし表示 -->
+        <div id="empty-state" class="hidden rounded-2xl border-2 border-dashed border-ink bg-neutral-50 p-10 text-center">
+          <p class="text-base font-bold text-ink">条件に合う前置詞パターンが見つかりませんでした</p>
+          <p class="mt-1 text-sm text-ink-muted">検索語を変えるか、「すべて表示に戻す」を押してみてください。</p>
+          <button
+            type="button"
+            id="empty-reset-btn"
+            class="mt-4 rounded-xl border-2 border-ink bg-brand-400 px-4 py-2 text-sm font-bold text-ink shadow-hard-sm hover:bg-brand-500"
+          >
+            フィルターをリセット
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- クイズモード -->
+    <section id="quiz-view" class="hidden" aria-labelledby="quiz-heading">
+      <div class="mx-auto max-w-3xl rounded-2xl border-2 border-ink bg-white p-6 shadow-hard-lg sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-ink pb-4">
+          <div>
+            <span class="inline-block rounded-md border border-ink bg-brand-400 px-2.5 py-0.5 text-xs font-extrabold text-ink">
+              PRACTICE QUIZ
+            </span>
+            <h2 id="quiz-heading" class="mt-1.5 text-xl font-extrabold text-ink">
+              空間・時間イメージで選ぶ 前置詞クイズ
+            </h2>
+          </div>
+          <div class="text-right text-sm font-bold text-ink">
+            問題 <span id="quiz-index">1</span> / <span id="quiz-total">5</span> · スコア: <span id="quiz-score">0</span>
+          </div>
+        </div>
+
+        <div id="quiz-body" class="mt-6 space-y-5">
+          <!-- JSで描画 -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mt-12 border-t-2 border-ink bg-white">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 py-5 text-xs text-ink-muted sm:flex-row sm:px-6 lg:px-8">
+      <p class="font-bold text-ink">前置詞（Prepositions）コアイメージ図鑑</p>
+      <p>「点・面・空間・到達・そば・方向」の視覚イメージでとらえると、時間にも場所にも応用できます。</p>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * =========================================================================
+     * 学習データ定義（基本前置詞のコアイメージ＋具体的用法）
+     * =========================================================================
+     */
+    const CORE_ITEMS = [
+      {
+        key: 'IN',
+        coreMeaning: '立体空間・枠の「中」に包まれる',
+        nuance: '箱や部屋、街や国、月・年・季節など「輪郭のある空間や長い時間の枠の中」にすっぽり入っているイメージです。',
+        svg: `
+          <svg viewBox="0 0 120 64" class="h-14 w-28" aria-hidden="true">
+            <rect x="26" y="12" width="68" height="40" rx="8" fill="#fef08a" stroke="#111111" stroke-width="2.5"/>
+            <circle cx="60" cy="32" r="10" fill="#facc15" stroke="#111111" stroke-width="2.5"/>
+          </svg>
+        `,
+      },
+      {
+        key: 'ON',
+        coreMeaning: '面への「接触」・支えられている',
+        nuance: '机の上・壁・天井・床など「面にピタッとくっついている」イメージ。日付や曜日も「カレンダー上の1コマに接触」と考えます。',
+        svg: `
+          <svg viewBox="0 0 120 64" class="h-14 w-28" aria-hidden="true">
+            <line x1="20" y1="44" x2="100" y2="44" stroke="#111111" stroke-width="3.5" stroke-linecap="round"/>
+            <rect x="44" y="24" width="32" height="19" rx="4" fill="#facc15" stroke="#111111" stroke-width="2.5"/>
+          </svg>
+        `,
+      },
+      {
+        key: 'AT',
+        coreMeaning: 'ピンポイントの「点」・地点・時刻',
+        nuance: '地図上の駅・交差点・お店や、時計の針が指す「7時ちょうど」など、広がりではなく「1点」に焦点を当てるイメージです。',
+        svg: `
+          <svg viewBox="0 0 120 64" class="h-14 w-28" aria-hidden="true">
+            <line x1="20" y1="32" x2="100" y2="32" stroke="#111111" stroke-width="2" stroke-dasharray="4 4"/>
+            <line x1="60" y1="10" x2="60" y2="54" stroke="#111111" stroke-width="2" stroke-dasharray="4 4"/>
+            <circle cx="60" cy="32" r="9" fill="#facc15" stroke="#111111" stroke-width="3"/>
+          </svg>
+        `,
+      },
+      {
+        key: 'BY',
+        coreMeaning: 'すぐ「そば」・手段・期限まで',
+        nuance: 'すぐ隣に寄り添う「そば」のイメージから、交通手段（そばにある道具を使う）や「〜までに（その時点のそばまで）」に広がります。',
+        svg: `
+          <svg viewBox="0 0 120 64" class="h-14 w-28" aria-hidden="true">
+            <rect x="30" y="16" width="26" height="32" rx="5" fill="#111111"/>
+            <circle cx="74" cy="32" r="11" fill="#facc15" stroke="#111111" stroke-width="2.5"/>
+          </svg>
+        `,
+      },
+      {
+        key: 'FOR',
+        coreMeaning: '意識が向かう「方向・目的・対象」',
+        nuance: '矢印がターゲットに向かって伸びていくイメージ。「〜のために」「〜に向かって出発」「〜の期間ずっと」を表します。',
+        svg: `
+          <svg viewBox="0 0 120 64" class="h-14 w-28" aria-hidden="true">
+            <line x1="20" y1="32" x2="78" y2="32" stroke="#111111" stroke-width="3.5" stroke-linecap="round"/>
+            <polyline points="66,22 79,32 66,42" fill="none" stroke="#111111" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="95" cy="32" r="9" fill="#facc15" stroke="#111111" stroke-width="2.5"/>
+          </svg>
+        `,
+      },
+      {
+        key: 'TO',
+        coreMeaning: '矢印の終点「到達点」',
+        nuance: '出発点から矢印が伸びて「ゴール（到達点）にピタッと届く」イメージ。行き先・相手への伝達・変化の結果を表します。',
+        svg: `
+          <svg viewBox="0 0 120 64" class="h-14 w-28" aria-hidden="true">
+            <line x1="20" y1="32" x2="84" y2="32" stroke="#111111" stroke-width="3.5" stroke-linecap="round"/>
+            <polyline points="72,22 85,32 72,42" fill="none" stroke="#111111" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="92" y1="14" x2="92" y2="50" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="92" cy="32" r="6" fill="#facc15" stroke="#111111" stroke-width="2"/>
+          </svg>
+        `,
+      },
+    ];
+
+    const USAGE_ITEMS = [
+      {
+        id: 'prep-in-space',
+        phrase: 'in Tokyo / in the box',
+        coreKey: 'IN',
+        meaning: '空間の「中」にある（都市・国・部屋・容器）',
+        imageExplanation: '境界線で囲まれた広いエリアや箱の「内側」に入っている状態。街や国も「大きな枠の中」ととらえます。',
+        exampleEn: 'My keys are in the small wooden box on the desk.',
+        exampleJa: '私の鍵は机の上の小さな木箱の中に入っています。',
+        level: '基本·空間',
+      },
+      {
+        id: 'prep-in-time',
+        phrase: 'in July / in 2026 / in the morning',
+        coreKey: 'IN',
+        meaning: '月・年・季節・時間帯などの「枠の中」',
+        imageExplanation: '1日や1点ではなく、ある程度の長さがある「時間の箱の中」で出来事が起きるイメージです。',
+        exampleEn: 'Cherry blossoms usually bloom in early April in Kyoto.',
+        exampleJa: '京都では通常4月上旬に桜が咲きます。',
+        level: '基本·時間',
+      },
+      {
+        id: 'prep-on-surface',
+        phrase: 'on the wall / on the table',
+        coreKey: 'ON',
+        meaning: '面に「接触」している（上下左右を問わない）',
+        imageExplanation: '「上」だけでなく、壁に掛かった絵や天井の照明も「面にピタッと接触している」ので on を使います。',
+        exampleEn: 'There is a world map hanging on the classroom wall.',
+        exampleJa: '教室の壁に世界地図が掛かっています。',
+        level: '基本·空間',
+      },
+      {
+        id: 'prep-on-day',
+        phrase: 'on Monday / on July 10th',
+        coreKey: 'ON',
+        meaning: '特定の日・曜日（カレンダー上の1日）',
+        imageExplanation: 'カレンダーのマス目に指で「ピタッと触れる」感覚から、特定の曜日や日付には on を選びます。',
+        exampleEn: 'We have an English presentation on Friday morning.',
+        exampleJa: '金曜日の朝に英語のプレゼンテーションがあります。',
+        level: '基本·時間',
+      },
+      {
+        id: 'prep-at-point',
+        phrase: 'at the station / at 7:30',
+        coreKey: 'AT',
+        meaning: '地図上の「1点」・時計の「ピンポイント時刻」',
+        imageExplanation: '建物の中身ではなく、地図上の待ち合わせポイントや時計の針が指す「1点」にフォーカスします。',
+        exampleEn: 'Let’s meet at the south exit of the station at 7:30.',
+        exampleJa: '7時半に駅の南口で待ち合わせしよう。',
+        level: '基本·空間/時間',
+      },
+      {
+        id: 'prep-by-deadline',
+        phrase: 'by Friday / by the window',
+        coreKey: 'BY',
+        meaning: '〜のすぐそばに／（期限）〜までに',
+        imageExplanation: '窓のすぐ隣に座るのも、締め切りラインのすぐ手前までに提出するのも、「基準のすぐそば」という同じ感覚です。',
+        exampleEn: 'Please submit your essay by 5 p.m. tomorrow.',
+        exampleJa: '明日の午後5時までにエッセイを提出してください。',
+        level: '基本·期限/位置',
+      },
+      {
+        id: 'prep-for-direction',
+        phrase: 'leave for London / study for the test',
+        coreKey: 'FOR',
+        meaning: '〜に向かって（意識・行動の向き）／〜のために',
+        imageExplanation: 'まだ到着していなくても、心や視線がゴールに向かって「矢印のように伸びている」状態を表します。',
+        exampleEn: 'Our flight leaves for London at noon.',
+        exampleJa: '私たちの便は正午にロンドンへ向けて出発します。',
+        level: '中級·方向/目的',
+      },
+      {
+        id: 'prep-to-reach',
+        phrase: 'go to school / talk to her',
+        coreKey: 'TO',
+        meaning: '到達点「〜へ」・相手「〜に（届く）」',
+        imageExplanation: 'for が「向き」なのに対し、to は「最終到達点にピタッと着地する」ところまで意識が含まれます。',
+        exampleEn: 'She walked straight to the front desk.',
+        exampleJa: '彼女はまっすぐフロントデスクまで歩いて行った。',
+        level: '基本·到達',
+      },
+    ];
+
+    const STORAGE_KEY = 'prepositions_core_image_mastered_v1';
+
+    const state = {
+      selectedCore: 'ALL',
+      searchQuery: '',
+      hideMastered: false,
+      masteredIds: new Set(),
+      quizIndex: 0,
+      quizScore: 0,
+      quizAnswered: false,
+    };
+
+    const dom = {
+      masteredCount: document.getElementById('mastered-count'),
+      totalItemCount: document.getElementById('total-item-count'),
+      modeStudyBtn: document.getElementById('mode-study-btn'),
+      modeQuizBtn: document.getElementById('mode-quiz-btn'),
+      studyView: document.getElementById('study-view'),
+      quizView: document.getElementById('quiz-view'),
+      coreImageGrid: document.getElementById('core-image-grid'),
+      searchInput: document.getElementById('search-input'),
+      hideMasteredCheckbox: document.getElementById('hide-mastered-checkbox'),
+      activeFilterBar: document.getElementById('active-filter-bar'),
+      activeCoreLabel: document.getElementById('active-core-label'),
+      activeCoreSummary: document.getElementById('active-core-summary'),
+      clearCoreBtn: document.getElementById('clear-core-btn'),
+      itemsGrid: document.getElementById('items-grid'),
+      emptyState: document.getElementById('empty-state'),
+      emptyResetBtn: document.getElementById('empty-reset-btn'),
+      quizIndex: document.getElementById('quiz-index'),
+      quizTotal: document.getElementById('quiz-total'),
+      quizScore: document.getElementById('quiz-score'),
+      quizBody: document.getElementById('quiz-body'),
+      toastContainer: document.getElementById('toast-container'),
+    };
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(message) {
+      const el = document.createElement('div');
+      el.className =
+        'pointer-events-auto rounded-xl border-2 border-ink bg-brand-400 px-4 py-2.5 text-xs font-bold text-ink shadow-hard-sm transition-all duration-200 sm:text-sm';
+      el.textContent = message;
+      dom.toastContainer.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 200);
+      }, 2200);
+    }
+
+    function speakEnglish(text) {
+      try {
+        if (!('speechSynthesis' in window)) {
+          showToast('お使いのブラウザは音声読み上げに未対応です');
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-US';
+        utter.rate = 0.95;
+        window.speechSynthesis.speak(utter);
+      } catch (err) {
+        showToast('音声再生を開始できませんでした');
+      }
+    }
+
+    function loadMastered() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const arr = JSON.parse(raw);
+        if (Array.isArray(arr)) {
+          state.masteredIds = new Set(arr);
+        }
+      } catch (err) {
+        state.masteredIds = new Set();
+      }
+    }
+
+    function saveMastered() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...state.masteredIds]));
+      } catch (err) {
+        // ignore storage errors
+      }
+    }
+
+    function updateProgressHeader() {
+      dom.masteredCount.textContent = String(state.masteredIds.size);
+      dom.totalItemCount.textContent = String(USAGE_ITEMS.length);
+    }
+
+    function renderCoreImageCards() {
+      dom.coreImageGrid.innerHTML = CORE_ITEMS.map((item) => {
+        const isSelected = state.selectedCore === item.key;
+        const cardStyle = isSelected
+          ? 'border-2 border-ink bg-brand-200 shadow-hard-lg -translate-y-0.5'
+          : 'border-2 border-ink bg-white shadow-hard hover:-translate-y-0.5 hover:bg-brand-50/60';
+
+        return `
+          <button
+            type="button"
+            data-core="${escapeHtml(item.key)}"
+            class="core-card flex flex-col justify-between rounded-2xl p-4 text-left transition ${cardStyle}"
+          >
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="inline-block rounded-lg border-2 border-ink bg-brand-400 px-2.5 py-0.5 font-mono text-base font-extrabold text-ink">
+                  ${escapeHtml(item.key)}
+                </span>
+                <h3 class="mt-2 text-sm font-extrabold text-ink sm:text-base">
+                  ${escapeHtml(item.coreMeaning)}
+                </h3>
+              </div>
+              <div class="shrink-0 rounded-xl border border-ink bg-white px-2 py-1">
+                ${item.svg}
+              </div>
+            </div>
+            <p class="mt-3 text-xs leading-relaxed text-ink-muted">
+              ${escapeHtml(item.nuance)}
+            </p>
+          </button>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.core-card').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const clicked = btn.dataset.core;
+          state.selectedCore = state.selectedCore === clicked ? 'ALL' : clicked;
+          renderCoreImageCards();
+          renderUsageItems();
+        });
+      });
+    }
+
+    function getFilteredItems() {
+      const q = state.searchQuery.trim().toLowerCase();
+      return USAGE_ITEMS.filter((item) => {
+        if (state.selectedCore !== 'ALL' && item.coreKey !== state.selectedCore) {
+          return false;
+        }
+        if (state.hideMastered && state.masteredIds.has(item.id)) {
+          return false;
+        }
+        if (!q) return true;
+        const hay = [item.phrase, item.coreKey, item.meaning, item.imageExplanation, item.exampleEn, item.exampleJa]
+          .join(' ')
+          .toLowerCase();
+        return hay.includes(q);
+      });
+    }
+
+    function renderUsageItems() {
+      const filtered = getFilteredItems();
+
+      if (state.selectedCore !== 'ALL') {
+        const info = CORE_ITEMS.find((c) => c.key === state.selectedCore);
+        dom.activeFilterBar.classList.remove('hidden');
+        dom.activeFilterBar.classList.add('flex');
+        dom.activeCoreLabel.textContent = state.selectedCore;
+        dom.activeCoreSummary.textContent = info ? `— ${info.coreMeaning}` : '';
+      } else {
+        dom.activeFilterBar.classList.add('hidden');
+        dom.activeFilterBar.classList.remove('flex');
+      }
+
+      if (filtered.length === 0) {
+        dom.itemsGrid.innerHTML = '';
+        dom.emptyState.classList.remove('hidden');
+        return;
+      }
+
+      dom.emptyState.classList.add('hidden');
+      dom.itemsGrid.innerHTML = filtered
+        .map((item) => {
+          const isMastered = state.masteredIds.has(item.id);
+          return `
+            <article class="flex flex-col justify-between rounded-2xl border-2 border-ink bg-white p-5 shadow-hard transition hover:shadow-hard-lg ${
+              isMastered ? 'bg-brand-50/40' : ''
+            }">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <h3 class="font-mono text-lg font-extrabold text-ink sm:text-xl">${escapeHtml(item.phrase)}</h3>
+                    <span class="rounded-md border border-ink bg-brand-400 px-2 py-0.5 font-mono text-xs font-extrabold text-ink">
+                      ${escapeHtml(item.coreKey)}
+                    </span>
+                    <span class="rounded-md border border-ink/25 bg-neutral-100 px-2 py-0.5 text-xs font-semibold text-ink-muted">
+                      ${escapeHtml(item.level)}
+                    </span>
+                  </div>
+
+                  <button
+                    type="button"
+                    data-speak="${escapeHtml(item.exampleEn)}"
+                    class="speak-btn inline-flex items-center gap-1 rounded-lg border-2 border-ink bg-white px-2.5 py-1 text-xs font-bold text-ink shadow-hard-sm transition hover:bg-brand-200"
+                    title="例文を英語音声で読み上げ"
+                  >
+                    <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                    </svg>
+                    <span>発音</span>
+                  </button>
+                </div>
+
+                <p class="mt-2 text-sm font-extrabold text-ink">
+                  ${escapeHtml(item.meaning)}
+                </p>
+
+                <div class="mt-3 rounded-xl border border-ink bg-brand-100/80 p-3 text-xs leading-relaxed text-ink">
+                  <span class="font-extrabold">コアイメージ：</span>${escapeHtml(item.imageExplanation)}
+                </div>
+
+                <div class="mt-3 rounded-xl border border-ink/20 bg-neutral-50 p-3 text-xs">
+                  <p class="font-semibold text-ink">${escapeHtml(item.exampleEn)}</p>
+                  <p class="mt-1 text-ink-muted">${escapeHtml(item.exampleJa)}</p>
+                </div>
+              </div>
+
+              <div class="mt-4 flex items-center justify-between border-t-2 border-ink/10 pt-3">
+                <span class="text-xs font-bold ${isMastered ? 'text-ink' : 'text-ink-muted'}">
+                  ${isMastered ? '✓ 習得済みリストに登録中' : 'まだ復習中'}
+                </span>
+                <button
+                  type="button"
+                  data-master-id="${escapeHtml(item.id)}"
+                  class="master-toggle-btn rounded-xl border-2 border-ink px-3.5 py-1.5 text-xs font-bold shadow-hard-sm transition ${
+                    isMastered
+                      ? 'bg-ink text-brand-300 hover:bg-neutral-800'
+                      : 'bg-brand-400 text-ink hover:bg-brand-500'
+                  }"
+                >
+                  ${isMastered ? '習得を解除' : '習得済みにする'}
+                </button>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      document.querySelectorAll('.speak-btn').forEach((btn) => {
+        btn.addEventListener('click', () => speakEnglish(btn.dataset.speak));
+      });
+
+      document.querySelectorAll('.master-toggle-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.masterId;
+          if (state.masteredIds.has(id)) {
+            state.masteredIds.delete(id);
+            showToast('習得済みから外しました');
+          } else {
+            state.masteredIds.add(id);
+            showToast('習得済みに登録しました！');
+          }
+          saveMastered();
+          updateProgressHeader();
+          renderUsageItems();
+        });
+      });
+    }
+
+    function getQuizQuestions() {
+      return [
+        {
+          prompt: '特定の曜日「水曜日の午後に」とカレンダーの1日を指したいとき：',
+          sentence: 'We have a science lab ____ Wednesday afternoon.',
+          answer: 'on',
+          options: ['in', 'on', 'at', 'by'],
+          hint: 'カレンダー上の1マスにピタッと接触するイメージは「on」です。',
+        },
+        {
+          prompt: '壁の「面に接触して」ポスターが貼られていると言いたいとき：',
+          sentence: 'Look at the colorful poster ____ the wall.',
+          answer: 'on',
+          options: ['in', 'on', 'at', 'to'],
+          hint: '上下だけでなく、壁や天井への「接触」はすべて「on」で表します。',
+        },
+        {
+          prompt: '「午後6時までに」と締め切りラインのすぐ手前までを表すとき：',
+          sentence: 'Can you finish this worksheet ____ 6:00 p.m.?',
+          answer: 'by',
+          options: ['at', 'in', 'by', 'for'],
+          hint: '基準の「すぐそば（手前）まで」を表す「by」を使います。',
+        },
+        {
+          prompt: '新幹線が「大阪に向かって」出発すると、意識・進行の向きを表すとき：',
+          sentence: 'The bullet train just left ____ Osaka.',
+          answer: 'for',
+          options: ['to', 'at', 'for', 'on'],
+          hint: 'leave の後ろで目的地への「向き・矢印」を表すときは「for」です。',
+        },
+        {
+          prompt: '地図上の待ち合わせポイント「図書館の入り口で」と1点を指すとき：',
+          sentence: 'I’ll wait for you ____ the entrance of the library.',
+          answer: 'at',
+          options: ['in', 'on', 'at', 'for'],
+          hint: '建物の中ではなく、ピンポイントの地点を指す「at」が自然です。',
+        },
+      ];
+    }
+
+    function renderQuiz() {
+      const questions = getQuizQuestions();
+      dom.quizTotal.textContent = String(questions.length);
+      dom.quizScore.textContent = String(state.quizScore);
+
+      if (state.quizIndex >= questions.length) {
+        dom.quizIndex.textContent = String(questions.length);
+        dom.quizBody.innerHTML = `
+          <div class="rounded-2xl border-2 border-ink bg-brand-100 p-6 text-center">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-ink">QUIZ COMPLETE</p>
+            <h3 class="mt-2 text-2xl font-extrabold text-ink">
+              スコア: ${state.quizScore} / ${questions.length} 問正解！
+            </h3>
+            <p class="mt-2 text-sm text-ink-muted">
+              「点（at）・面（on）・空間（in）」の図形イメージで覚えると、場所でも時間でも迷わなくなります。
+            </p>
+            <button
+              type="button"
+              id="restart-quiz-btn"
+              class="mt-5 rounded-xl border-2 border-ink bg-brand-400 px-5 py-2.5 text-sm font-bold text-ink shadow-hard-sm hover:bg-brand-500"
+            >
+              もう一度チャレンジする
+            </button>
+          </div>
+        `;
+        document.getElementById('restart-quiz-btn')?.addEventListener('click', () => {
+          state.quizIndex = 0;
+          state.quizScore = 0;
+          state.quizAnswered = false;
+          renderQuiz();
+        });
+        return;
+      }
+
+      const q = questions[state.quizIndex];
+      dom.quizIndex.textContent = String(state.quizIndex + 1);
+      state.quizAnswered = false;
+
+      dom.quizBody.innerHTML = `
+        <p class="text-sm font-bold text-ink">${escapeHtml(q.prompt)}</p>
+        <div class="rounded-xl border-2 border-ink bg-brand-50 p-4 font-mono text-base font-bold text-ink sm:text-lg">
+          ${escapeHtml(q.sentence)}
+        </div>
+        <p class="text-xs font-semibold text-ink-muted">💡 ${escapeHtml(q.hint)}</p>
+
+        <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          ${q.options
+            .map(
+              (opt) => `
+              <button
+                type="button"
+                data-option="${escapeHtml(opt)}"
+                class="quiz-option-btn rounded-xl border-2 border-ink bg-white px-4 py-3 text-center font-mono text-base font-extrabold text-ink shadow-hard-sm transition hover:bg-brand-200"
+              >
+                ${escapeHtml(opt)}
+              </button>
+            `
+            )
+            .join('')}
+        </div>
+
+        <div id="quiz-feedback" class="hidden rounded-xl border-2 border-ink p-4 text-sm"></div>
+        <div class="flex justify-end">
+          <button
+            type="button"
+            id="next-quiz-btn"
+            class="hidden rounded-xl border-2 border-ink bg-brand-400 px-5 py-2.5 text-sm font-bold text-ink shadow-hard-sm hover:bg-brand-500"
+          >
+            ${state.quizIndex + 1 === questions.length ? '結果を見る' : '次の問題へ'}
+          </button>
+        </div>
+      `;
+
+      const feedbackEl = document.getElementById('quiz-feedback');
+      const nextBtn = document.getElementById('next-quiz-btn');
+
+      document.querySelectorAll('.quiz-option-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (state.quizAnswered) return;
+          state.quizAnswered = true;
+          const chosen = btn.dataset.option;
+          const isCorrect = chosen === q.answer;
+          if (isCorrect) {
+            state.quizScore += 1;
+            dom.quizScore.textContent = String(state.quizScore);
+          }
+
+          document.querySelectorAll('.quiz-option-btn').forEach((optBtn) => {
+            optBtn.disabled = true;
+            if (optBtn.dataset.option === q.answer) {
+              optBtn.className =
+                'quiz-option-btn rounded-xl border-2 border-ink bg-brand-400 px-4 py-3 text-center font-mono text-base font-extrabold text-ink shadow-hard-sm';
+            } else if (optBtn.dataset.option === chosen) {
+              optBtn.className =
+                'quiz-option-btn rounded-xl border-2 border-ink bg-rose-100 px-4 py-3 text-center font-mono text-base font-bold text-rose-900 opacity-90';
+            } else {
+              optBtn.classList.add('opacity-60');
+            }
+          });
+
+          feedbackEl.classList.remove('hidden');
+          feedbackEl.className = isCorrect
+            ? 'rounded-xl border-2 border-ink bg-brand-100 p-4 text-sm font-bold text-ink'
+            : 'rounded-xl border-2 border-ink bg-rose-50 p-4 text-sm font-bold text-ink';
+          feedbackEl.innerHTML = `
+            <p>${isCorrect ? '○ 正解です！' : `× 正解は「${escapeHtml(q.answer)}」です。`}</p>
+            <p class="mt-1 text-xs font-medium text-ink-muted">${escapeHtml(q.hint)}</p>
+          `;
+
+          nextBtn.classList.remove('hidden');
+        });
+      });
+
+      nextBtn.addEventListener('click', () => {
+        state.quizIndex += 1;
+        renderQuiz();
+      });
+    }
+
+    function switchMainMode(mode) {
+      const isStudy = mode === 'study';
+      dom.studyView.classList.toggle('hidden', !isStudy);
+      dom.quizView.classList.toggle('hidden', isStudy);
+
+      dom.modeStudyBtn.className = isStudy
+        ? 'rounded-xl border-2 border-ink bg-brand-400 px-4 py-2 text-xs font-bold text-ink shadow-hard-sm transition hover:bg-brand-500 sm:text-sm'
+        : 'rounded-xl border-2 border-ink bg-white px-4 py-2 text-xs font-bold text-ink shadow-hard-sm transition hover:bg-brand-50 sm:text-sm';
+
+      dom.modeQuizBtn.className = !isStudy
+        ? 'rounded-xl border-2 border-ink bg-brand-400 px-4 py-2 text-xs font-bold text-ink shadow-hard-sm transition hover:bg-brand-500 sm:text-sm'
+        : 'rounded-xl border-2 border-ink bg-white px-4 py-2 text-xs font-bold text-ink shadow-hard-sm transition hover:bg-brand-50 sm:text-sm';
+
+      if (!isStudy) {
+        renderQuiz();
+      }
+    }
+
+    function bindEvents() {
+      dom.modeStudyBtn.addEventListener('click', () => switchMainMode('study'));
+      dom.modeQuizBtn.addEventListener('click', () => switchMainMode('quiz'));
+
+      dom.searchInput.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        renderUsageItems();
+      });
+
+      dom.hideMasteredCheckbox.addEventListener('change', (e) => {
+        state.hideMastered = e.target.checked;
+        renderUsageItems();
+      });
+
+      const resetAll = () => {
+        state.selectedCore = 'ALL';
+        state.searchQuery = '';
+        state.hideMastered = false;
+        dom.searchInput.value = '';
+        dom.hideMasteredCheckbox.checked = false;
+        renderCoreImageCards();
+        renderUsageItems();
+      };
+
+      dom.clearCoreBtn.addEventListener('click', resetAll);
+      dom.emptyResetBtn.addEventListener('click', resetAll);
+    }
+
+    function init() {
+      loadMastered();
+      updateProgressHeader();
+      renderCoreImageCards();
+      renderUsageItems();
+      bindEvents();
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
